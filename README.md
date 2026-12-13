@@ -23,6 +23,19 @@ uses their Definition 2.1, which requires the guarantee for **every**
 horizon. It does not address the separate sample-based AOS question, a
 restriction to exactly $T=n$ arrivals, or a matching upper bound.
 
+## The AOS attempts (v1.1.0)
+
+Section 6 of the revised paper documents three routes we tried: exposing a
+training sample of the draws, requesting every base edge once, and thinning
+to a replicated binary tree. It gives the precise obstruction for each
+argument. The AOS problem remains open here. These are limitations of the
+methods, not an AOS algorithm or competitive lower bound; the i.i.d. Lean
+proof is unchanged.
+
+Run `python3 -B verification/aos.py` to reproduce the
+[exact checks](verification/aos.json) on the finite calculations, and
+`python3 -B verification/aos-independent.py` for a separate check.
+
 ## Result
 
 For every integer $D\ge1$ there are $2^D\le n\le2^{21D^2}$, $T>0$ and

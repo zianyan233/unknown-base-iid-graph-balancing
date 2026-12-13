@@ -1,0 +1,13 @@
+{
+  "changed_samples": 28118,
+  "dense_depths": 64,
+  "occupancy": {
+    "bernoulli_pairs": 12,
+    "fixed_size_pairs": 22
+  },
+  "orbits": {
+    "all_nonempty_subsets": 1013,
+    "involution_slot_pairs": 8149,
+    "mask_subset_pairs": 492442
+  }
+}

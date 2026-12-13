@@ -23,7 +23,7 @@
 \newcommand{\Fro}[1]{\lVert #1 \rVert_{\mathrm F}}
 \title{\bfseries Online graph balancing with an\\unknown base graph}
 \author{Yuanhongde Wang}
-\date{13 December 2026}
+\date{13 December 2026\quad (version 1.1.0)}
 \begin{document}
 \maketitle
 
@@ -82,7 +82,7 @@ before the draws and the private random choices. We only need one
 horizon at each constructed size. In particular, this is not a
 lower bound restricted to $T=n$. The separate sample-based question
 in~\cite{BPSS}, in which a random portion of an adversarial instance
-is shown before online play, is not considered here.
+is shown before online play, is examined in Section~\ref{sec:aos} as a test of the method; we do not settle it.
 
 \paragraph{Why a tree does not suffice for this proof.}
 Our starting point is the endpoint ambiguity in the random-order tree
@@ -370,7 +370,119 @@ integer multiple of $1+\lfloor\log_2\lfloor\log_2 n\rfloor\rfloor$
 at arbitrarily large sizes. The exact arithmetic tests in the companion
 code check small examples and are not used to infer asymptotic bounds.
 
+\section{Why three transfers to a training sample fail}\label{sec:aos}
+
+The other question in \cite[\S6, Direction 2]{BPSS} concerns adversarial
+order with a sample (AOS). Following \cite[\S1, Eq.~(1) and \S1.1]{AFGS},
+fix a sequence $I$ of $m$ requests before sampling. Reveal a uniform
+$k$-subset of its \emph{occurrences}, with $k=\lfloor pm\rfloor$,
+$0<p<1$ fixed. Serve the remainder $R$ online in adversarial order;
+the comparison is $\E[\ALG(R)]$ versus $\E[\OPT(R)]$, not $\OPT(I)$.
+The comparison averages over the sample and private coins. We also record the distinct convention of independent Bernoulli$(p)$
+marks. Our tests can use the order induced by the original sequence, so
+they do not require an adversary that reacts to the sample or to the
+algorithm. The first obstruction below does not even depend on the
+order chosen for $R$.
+
+\paragraph{Exposing a sample of the draws.}
+First generate $I$ by the $T$ independent slot draws of this paper.
+At a proposed charge from the top vertex $x$ to a child $y$ on level
+$i$, try the clean-hit swap, compensating \emph{also} the training
+draws into levels below $i$ by the parent-slot exchange.
+Any sampled $x$--$z$ with $z\ne y$ on level $i$ defeats the exchange:
+the old name of $y$ now appears with that of $z$, whereas the original
+graph had no edge between those two same-level vertices. This changes
+even an unordered sample multiset.
+
+Split the $Lb_i$ slots of $x$ into level $i$ into two equal halves.
+Each draw hits a specified half with probability $s=b_i/(2T)$.
+If both halves are sampled, their children are distinct, so the swap
+fails for \emph{every} choice of $y$ at this level. Thus the probability
+of a usable level is at most the probability of missing a half,
+\[
+ 2(1-s)^k-(1-2s)^k
+ \quad\text{or}\quad
+ 2(1-ps)^T-(1-2ps)^T
+\]
+for fixed-size or independent sampling, respectively. These are joint
+bounds over the generation of $I$ and sampling, not bounds conditional
+on an arbitrary fixed $I$. Each is at most
+$\min(1,2e\exp(-pb_i/2))$, using $k\ge pT-1$.
+Summing over $b_i=2^j$, $1\le j\le D$, gives
+$O(1+\log(1/p))$: from $j=\lceil\log_2(2/p)\rceil$ onward the tail
+is bounded by $2e\sum_{\ell\ge0}\exp(-2^\ell)$.
+
+For the original residual order there is also an exact single-witness
+calculation. Conditional on the marked positions, the graph and the
+residual slot string, a clean hit determined by that string fixes one
+slot out of $Lb_i$. The chance that the sample misses all the other
+slots in that group is $(1-a_i)^k$, $a_i=(Lb_i-1)/M$.
+For independent marks the \emph{joint} probability of a hit and such
+avoidance is at most $\E[(1-a_i)^{|I\setminus R|}]=(1-pa_i)^T$.
+This conditioning need not work for a hit selected using the sample.
+
+\paragraph{Using every base edge once.}
+This removes repeated draws, but now $m=M$ and averaging loads gives
+\[
+ \E[\OPT(R)]\ \ge\ (1-p)M/n=(1-p)T/P\ \ge\ 2(1-p)P .
+\]
+Indeed $T\ge2L$ from its top-adjacent term and $L=P^2$.
+A contribution to the expected maximum of order $D$ alone is then insufficient.
+
+\paragraph{Thinning to one edge per level and replicating.}
+A third attempt keeps $\OPT(R)\le1$. Use $C$ disjoint trees on
+$\{0,\ldots,2^D-1\}$ apiece, with edges
+$e_{j,h}=\{h,h+2^j\}$ for $0\le j<D$ and
+$0\le h<2^D$ divisible by $2^{j+1}$. Each nonzero vertex has one
+parent obtained by clearing its lowest set bit. Give vertices random
+names and order the edges by increasing $j$, shuffling uniformly within stages
+before sampling. At $e_{j,0}$ flip bit $j$ of the names' arguments
+below $2^{j+1}$ in that copy. Permute the earlier edge slots by this
+same flip, keeping marks attached to positions. Earlier named requests
+are unchanged and the two current names trade roles.
+
+Can one amplify by finding a copy where a \emph{common} good event
+allows this symmetry at many levels? For a fixed set $J$ of $r$ levels,
+require that every $e_{j,0}$ with $j\in J$ is online and that the event
+is invariant under all $r$ transformations. For each $j\in J$ the
+online requirement then extends to every
+\[
+ e_{j,h},\qquad h=\sum_{u\in U}2^u,\qquad U\subseteq\{u\in J:u>j\}.
+\]
+Indeed the higher flips, applied in increasing order, move $e_{j,0}$
+to this slot. Invariance also holds under the inverse composition.
+Consequently $2^r-1$ distinct occurrences must be unsampled.
+For $m=C(2^D-1)$ and $n=C2^D$, a union bound over copies and
+level subsets gives
+\[
+ \Pr[\text{such an event at $r$ or more levels}]
+ \ \le\ n(1-\rho)^{2^r-1},\qquad
+ \rho=k/m\text{ or }p .
+\]
+For the fixed-size case use
+$\binom{m-a}{k}/\binom{m}{k}\le(1-k/m)^a$ for $a=2^r-1$.
+For $m\ge 2/p$ we have $\rho\ge p/2$; taking
+$2^r\ge 1+2\ln(n)/\rho$ bounds this probability by $1/n$.
+The maximum is at most $D\le\log_2 n$ even on this exceptional event,
+so its expectation is $O_p(1+\log\log n)$.
+
+These calculations rule out the stated uses of the swaps, not other
+couplings. In particular they neither prove that an algorithm learns
+the hidden hierarchy nor exclude different events at different levels.
+Whether a fixed-fraction sample suffices for the AOS guarantee remains
+open here.
+
+
+\clearpage
 \begin{thebibliography}{9}
+\bibitem{AFGS}
+C.~J. Argue, A.~M. Frieze, A.~Gupta and C.~Seiler.
+\emph{Learning from a Sample in Online Algorithms}.
+NeurIPS 2022.
+\href{https://proceedings.neurips.cc/paper_files/paper/2022/hash/5a093120ff4776b4f0dc452e3e3b6652-Abstract-Conference.html}{Proceedings},
+Section~1, Eq.~(1) and Section~1.1.
+
+
 \bibitem{BPSS}
 N.~Bansal, M.~Prabhu, S.~Singla and S.~M. Sundaram.
 \emph{Online Graph Balancing and the Power of Two Choices}.
