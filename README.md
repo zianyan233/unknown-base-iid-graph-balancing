@@ -1,6 +1,6 @@
 # Online graph balancing with an unknown base graph
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25142002.svg)](https://doi.org/10.5281/zenodo.25142002)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25142424.svg)](https://doi.org/10.5281/zenodo.25142424)
 [![Lean 4](https://img.shields.io/badge/Lean%204-v4.33.1-4B5563)](lean/lean-toolchain)
 
 **Yuanhongde Wang** · [Preprint](paper/main.pdf) · [LaTeX](paper/main.tex) · [Formal proof](lean/HiddenBase.lean) · [Proof review](verification/REVIEW.md)
@@ -24,6 +24,8 @@ horizon. It does not address the separate sample-based AOS question, a
 restriction to exactly $T=n$ arrivals, or a matching upper bound.
 
 ## The AOS attempts (v1.1.0)
+
+[Original v1.0 archive](https://doi.org/10.5281/zenodo.25142002) · [Revised v1.1 archive](https://doi.org/10.5281/zenodo.25142424)
 
 Section 6 of the revised paper documents three routes we tried: exposing a
 training sample of the draws, requesting every base edge once, and thinning
