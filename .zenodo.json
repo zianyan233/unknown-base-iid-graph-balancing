@@ -1,0 +1,21 @@
+{
+  "title": "Online graph balancing with an unknown base graph",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "We rule out an O(log log n) competitive guarantee for online graph balancing when edges are drawn independently and uniformly from a fixed unknown simple graph. Every randomized causal policy, even if told the graph size, edge count, and horizon, has ratio of expected online cost to expected optimal cost at least on the order of the square root of log n on infinitely many graph sizes. This settles the unknown-base i.i.d. branch of Direction 2 in Bansal, Prabhu, Singla and Sundaram, but not the sample-based AOS question or the restricted T = n model.",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "graph balancing",
+    "online algorithms",
+    "competitive analysis",
+    "unknown graph",
+    "Lean 4"
+  ]
+}

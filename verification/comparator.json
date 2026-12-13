@@ -1,0 +1,27 @@
+[
+  {
+    "multisets": 43758,
+    "streams": 3486784401,
+    "opt_histogram": {
+      "2": 2892859200,
+      "3": 593115264,
+      "4": 809208,
+      "5": 729
+    },
+    "mean_opt": "840922741/387420489",
+    "mean_cycles": "13216000/43046721",
+    "observed_ordered_repeat_pairs": "4007442584/1162261467",
+    "repeat_cap": "251000/6561"
+  },
+  {
+    "graphs": 1024,
+    "support_masks": 1024,
+    "worlds": 1024000000000,
+    "cycles_by_length": {
+      "3": 16,
+      "4": 24
+    },
+    "largest_probability_charge_ratio": "224/4782969",
+    "mean_marked_closed_trails": "5103/390625"
+  }
+]

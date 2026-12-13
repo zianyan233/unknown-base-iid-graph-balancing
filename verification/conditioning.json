@@ -1,0 +1,91 @@
+[
+  {
+    "size": [
+      2,
+      2,
+      1
+    ],
+    "buckets": [
+      1,
+      1
+    ],
+    "T": 5,
+    "slots": 4,
+    "raw_worlds": 1966080,
+    "clean_prefix_atoms": 15920,
+    "max_imbalance": 0,
+    "clean_probs": [
+      "717/2048",
+      "781/1024"
+    ],
+    "collision_loss": [
+      "275/2048",
+      "0"
+    ],
+    "nonempty_history_mass": [
+      "0",
+      "55/128"
+    ]
+  },
+  {
+    "size": [
+      2,
+      1,
+      2
+    ],
+    "buckets": [
+      2,
+      1
+    ],
+    "T": 4,
+    "slots": 8,
+    "raw_worlds": 491520,
+    "clean_prefix_atoms": 6980,
+    "max_imbalance": 0,
+    "clean_probs": [
+      "803/2048",
+      "175/512"
+    ],
+    "collision_loss": [
+      "177/1024",
+      "295/4096"
+    ],
+    "nonempty_history_mass": [
+      "0",
+      "45/256"
+    ]
+  },
+  {
+    "size": [
+      2,
+      1,
+      1,
+      1
+    ],
+    "buckets": [
+      1,
+      1,
+      1
+    ],
+    "T": 4,
+    "slots": 6,
+    "raw_worlds": 1244160,
+    "clean_prefix_atoms": 10800,
+    "max_imbalance": 0,
+    "clean_probs": [
+      "163/648",
+      "5/16",
+      "671/1296"
+    ],
+    "collision_loss": [
+      "79/1296",
+      "115/1296",
+      "0"
+    ],
+    "nonempty_history_mass": [
+      "0",
+      "73/648",
+      "103/324"
+    ]
+  }
+]

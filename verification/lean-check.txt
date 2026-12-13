@@ -1,0 +1,49 @@
+Command: bash verification/verify.sh
+Exit code: 0
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+✔ [1562/1563] Built HiddenBase (13s)
+Build completed successfully (1563 jobs).
+'Hidden.Layout.half_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.Layout.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.Layout.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.Layout.heavy_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.Layout.expected_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.forest_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.simple_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.Layout.pair_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.Layout.offline_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.Layout.fixed_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.Layout.graph_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.Family.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.Family.finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.Family.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hidden.Family.finite_gap (D : ℕ) [NeZero D] :
+  2 ^ D ≤ Fintype.card (Hidden.Family.Vtx D) ∧
+    Fintype.card (Hidden.Family.Vtx D) ≤ 2 ^ (21 * D ^ 2) ∧
+      0 < Hidden.Family.horizon D ∧
+        ∀ (R : Type) [inst : Fintype R] (q : R → ℝ),
+          (∀ (r : R), 0 ≤ q r) →
+            ∑ r, q r = 1 →
+              ∀ (a : R → Hidden.Policy (Hidden.Family.Vtx D) (Hidden.Family.horizon D)),
+                (∀ (r : R), Hidden.online (a r)) → ∃ G, ↑D / 56 * G.OPT (Hidden.Family.horizon D) ≤ G.ALG q a
+Hidden.Family.separation (C n₀ : ℕ) :
+  ∃ D,
+    ∃ (_ : NeZero D),
+      n₀ ≤ Fintype.card (Hidden.Family.Vtx D) ∧
+        0 < Hidden.Family.horizon D ∧
+          ∀ (R : Type) [inst : Fintype R] (q : R → ℝ),
+            (∀ (r : R), 0 ≤ q r) →
+              ∑ r, q r = 1 →
+                ∀ (a : R → Hidden.Policy (Hidden.Family.Vtx D) (Hidden.Family.horizon D)),
+                  (∀ (r : R), Hidden.online (a r)) →
+                    ∃ G,
+                      ↑C * (1 + ↑(Nat.log 2 (Nat.log 2 (Fintype.card (Hidden.Family.Vtx D))))) *
+                          G.OPT (Hidden.Family.horizon D) <
+                        G.ALG q a
+15 axiom reports verified
+
+real	0m41.580s
+user	1m1.854s
+sys	0m8.973s

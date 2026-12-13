@@ -1,0 +1,28 @@
+{
+  "title": "Online graph balancing with an unknown base graph",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-13",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "We rule out an O(log log n) competitive guarantee for online graph balancing when edges are drawn independently and uniformly from a fixed unknown simple graph. Every randomized causal policy, even if told the graph size, edge count, and horizon, has ratio of expected online cost to expected optimal cost at least on the order of the square root of log n on infinitely many graph sizes. This settles the unknown-base i.i.d. branch of Direction 2 in Bansal, Prabhu, Singla and Sundaram, but not the sample-based AOS question or the restricted T = n model.",
+  "verification": "Lean 4.33.1 + Mathlib: finite gap and asymptotic separation. 15 standard-only axiom reports, 168 additional independent probes, and exact conditioning, comparator and finite-parameter checks.",
+  "aiDisclosure": "AI tools assisted mathematical exploration, writing, and Lean formalization and verification. This is an independent preprint, not a peer-reviewed conference publication.",
+  "sourceVenue": "FOCS 2026",
+  "sourceUrl": "https://arxiv.org/pdf/2604.04159v1#page=19",
+  "scope": "Unknown-base i.i.d. branch only; the AOS question remains open.",
+  "problemSources": [
+    {
+      "label": "FOCS 2026 · §6, Direction 2, p. 19",
+      "url": "https://arxiv.org/pdf/2604.04159v1#page=19"
+    }
+  ]
+}

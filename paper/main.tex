@@ -1,0 +1,386 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{26,71,95}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,
+  pdfauthor={Yuanhongde Wang},
+  pdftitle={Online graph balancing with an unknown base graph}]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\ALG}{\operatorname{ALG}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Fro}[1]{\lVert #1 \rVert_{\mathrm F}}
+\title{\bfseries Online graph balancing with an\\unknown base graph}
+\author{Yuanhongde Wang}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An online algorithm sees independent uniform edges of a fixed simple graph
+and must immediately assign each edge to an endpoint. When the base graph
+is known, an $O(\log\log n)$ competitive ratio is possible. We show that
+when the base graph is hidden, every randomized algorithm has competitive
+ratio $\Omega(\sqrt{\log n})$ on an infinite sequence of sizes, even if
+the horizon and the size of the edge set are known. The construction
+pairs a hidden hierarchy of interchangeable endpoints with a sparse
+sample from a much denser graph. Although many possible parents share
+the same children, the expected offline optimum, averaged over the random base graph, stays bounded: repeated
+draws have a small second factorial moment, and the cycles left after
+removing low-indegree vertices' incoming edges admit a summable
+matrix bound. We give a Lean formalization of the finite lower bound
+and the separation from $O(\log\log n)$.
+\end{abstract}
+
+\section{Question and result}
+
+Fix a labelled vertex set $V$ of size $n$, a simple undirected graph
+$G=(V,E)$ with $E\ne\varnothing$, and a positive integer $T$.
+Draw $e_1,\ldots,e_T$ independently and uniformly from $E$, with
+replacement. At step $t$ the algorithm sees the unordered pair $e_t$
+and assigns it irrevocably to one of its endpoints. Its cost is the
+maximum number of assignments to any vertex. Write $\ALG_A(G,T)$ for
+the expected cost of algorithm $A$ and $\OPT(G,T)$ for the expectation
+of the minimum cost achievable with the whole sampled sequence in hand.
+Repeated draws are separate jobs. Both expectations use the same input
+law; the former also averages over private coins independent of the draws.
+
+Bansal, Prabhu, Singla and Sundaram~\cite{BPSS} establish an
+$O(\log\log n)$ ratio when $G$ is known. In their Section~6, Direction~2,
+they ask whether that guarantee survives when $G$ is unknown.
+We use the all-horizons comparison of their Definition~2.1.
+A policy may depend on $n$, $T$, $|E|$ and the description of the
+construction below. Its actions must be functions only of this common
+information, its coins and the observed prefix, not of the actual hidden
+graph. No computational limitation is imposed.
+
+\begin{theorem}\label{thm:main}
+For every integer $D\ge1$ there are $n,T,M$ with
+$2^D\le n\le 2^{21D^2}$ and $T\ge1$ such that for every randomized
+online policy $A$ there is a simple labelled graph with $n$ vertices
+and $M$ edges satisfying
+\[
+ \ALG_A(G,T)\ \ge\ \frac{D}{56}\,\OPT(G,T).
+\]
+Consequently the unknown-base i.i.d.\ problem does not admit an
+$O(\log\log n)$ competitive algorithm.
+\end{theorem}
+
+The quantifiers matter: the graph can depend on the policy but is fixed
+before the draws and the private random choices. We only need one
+horizon at each constructed size. In particular, this is not a
+lower bound restricted to $T=n$. The separate sample-based question
+in~\cite{BPSS}, in which a random portion of an adversarial instance
+is shown before online play, is not considered here.
+
+\paragraph{Why a tree does not suffice for this proof.}
+Our starting point is the endpoint ambiguity in the random-order tree
+of Im, Kumar, Li, Petety and Purohit~\cite[Section~4.2]{IKLPP}.
+Their tree gives exponentially differing child counts and an offline
+orientation of load one when every edge appears once. Drawing with
+replacement changes the benchmark: many copies of a single edge force
+load on its two endpoints, even offline. We instead give each potential
+parent many slots and sample a small fraction of them. Requiring all
+slots to have private children would multiply the number of vertices
+at every level. Sharing children avoids that cost but creates two
+problems: a child can be recognized from an earlier contact, and cycles
+can make the sample dense. We control the first by a two-arrival bound
+and the second by charging an extra observed edge for every edge of a
+surviving cycle.
+
+\section{A random base graph with deterministic size}
+
+Let levels be numbered $0,\ldots,D$ from bottom to top. Put
+\[
+ b_i=2^{D-i}\quad(0\le i<D),\qquad
+ P=\prod_{i=0}^{D-1}(1+16b_i^2),\qquad L=P^2 .
+\]
+The top level contains $N_D=L$ vertices. Working downwards, put
+\[
+ H_i=\sum_{j>i}N_j,\qquad N_i=16 b_i^2 H_i.
+ \tag{1}
+\]
+Adding level $i$ multiplies the current population by $1+16b_i^2$.
+Thus $n=LP=P^3$. Each factor with $j=D-i$ is at most $2^{5+2j}$,
+so $\log_2 n\le3D^2+18D\le21D^2$; also $n\ge2^D$.
+
+At level $i<D$, partition the vertices into $Lb_i$ buckets, each of
+size $m_i=N_i/(Lb_i)$. This is an integer since $L$ divides $H_i$.
+For every vertex $v$ strictly above $i$ and every bucket at $i$ create
+one \emph{slot} with parent $v$. Independently in each slot select one
+child uniformly from that bucket, once and for all. We write the
+resulting edge as $v\to y$ to record its higher endpoint, not to
+specify an assignment. The graph is simple: the levels identify the
+parent, and the parent and the child's bucket identify a unique slot.
+
+Define the horizon and number of slots by
+\[
+ T=\sum_{i<D}H_i b_i,\qquad M=LT .
+\]
+Choose an independent uniform permutation of the vertices as their
+external names. Draw $T$ independent uniform slots with replacement.
+The algorithm sees only the two external names in each drawn slot.
+Conditional on the selectors and the names, this is exactly the
+required i.i.d.\ experiment from a single fixed simple graph.
+Until Section~\ref{sec:extract}, probabilities also average over
+the selectors and the names.
+
+\section{Online load from interchangeable endpoints}
+
+Fix one abstract top vertex $x$. For $i<D$, call a slot a candidate
+if its parent is $x$ and its lower level is at least $i$. Consider
+the first drawn candidate, if any. It is a \emph{clean hit at level
+$i$} if its child $y$ is at level $i$ and no earlier draw has $y$
+as its child. Earlier draws from $y$ to lower levels are allowed.
+
+\begin{lemma}\label{lem:clean}
+The probability of a clean hit at level $i$ is at least $1/4$.
+\end{lemma}
+\begin{proof}
+Write $h_i=\sum_{i\le j<D} b_j$. We have $2\le h_i\le2b_i$.
+Every draw is a candidate with probability $h_i/T$.
+If $q_0$ is the probability of no candidate, the probability of no
+prior candidate at each step is at least $q_0$. Summing the disjoint
+probabilities of a first candidate gives
+$1-q_0\ge T(h_i/T)q_0=h_i q_0$. Hence a first candidate exists with
+probability at least $2/3$. Its lower level is $i$ with conditional
+probability $b_i/h_i\ge1/2$, by independence from all earlier draws.
+
+For any two times $s<t$, the probability that draw $t$ has parent $x$
+and child at $i$, while draw $s$ has a different parent but the same
+child, is
+\[
+ \frac{b_i}{T}\cdot\frac{H_i-1}{M m_i}
+ \ \le\ \frac{1}{16 T^2}.
+ \tag{2}
+\]
+Indeed, after fixing the slot at $t$ and its child, every other
+eligible parent has exactly one slot in that bucket with an independent
+selector. An earlier hit from $x$ itself is excluded by the first-candidate
+condition. A union bound over fewer than $T^2$ pairs therefore leaves
+probability at least $1/3-1/16\ge1/4$.
+\end{proof}
+
+\begin{lemma}\label{lem:swap}
+For a fixed level and time, on a clean hit the algorithm assigns the
+edge to the external name of $x$ with probability $1/2$, whenever the
+conditioning event has positive probability.
+\end{lemma}
+\begin{proof}
+Fix the private coins and a clean hit at time $t$ with child $y$ at
+level $i$. Let $\pi$ transpose $x$ and $y$. On slots into levels
+strictly below $i$, transpose the two parents $x,y$ while keeping the
+bucket; on all other slots do nothing. Denote the resulting slot
+involution by $\sigma$. Both parents have a slot in every such bucket.
+Transform the entire experiment as follows:
+\begin{enumerate}
+\item If $\lambda$ is the naming permutation, replace it by
+$\lambda\circ\pi$.
+\item Exchange the child selectors of each pair of transposed slots.
+\item Apply $\sigma$ to each draw strictly before $t$, changing neither
+the current nor any later draw.
+\end{enumerate}
+The current slot and its child are unchanged. Earlier draws into
+levels below $i$ have the same child, and the change of parent is
+cancelled by the new names. For all earlier draws into levels at
+least $i$, neither endpoint can be $x$ or $y$: $x$ has no higher
+parent and no earlier candidate, $y$ cannot be the parent of such
+a draw, and cleanliness excludes it as a child. Thus the clean
+condition is preserved and the unordered named prefix through $t$
+is identical. The current two names have exchanged roles.
+
+This is an involution on the clean event. It preserves probability
+since the exchanged selectors have identical laws, and names and
+slot strings are uniform. A deterministic policy chooses the same
+name in both worlds, which is the name of $x$ in exactly one. Averaging
+over the fixed coins gives the claim.
+\end{proof}
+
+A draw can be a clean hit for at most one level, its child's level.
+By Lemmas~\ref{lem:clean} and~\ref{lem:swap}, the expected load of
+the name of $x$, and hence the expected online maximum, is at least
+$D/8$.
+
+\section{An offline orientation of bounded expected cost}
+
+Separate first occurrences from later copies of the same slot.
+Assign every later copy to its parent. Let $F$ be the set of distinct
+observed arcs, so each member of $F$ still needs one assignment.
+
+\subsection{Repeated slots}
+
+\begin{lemma}\label{lem:repeat}
+If $R_v$ counts later copies assigned to $v$, then
+$\E\max_v R_v\le2$.
+\end{lemma}
+\begin{proof}
+Write $d_v$ for the number of base slots with parent $v$.
+For two distinct repetition times at $v$, either they repeat the same
+slot or they do not. In the first case there is a third time with that
+slot, earlier than both. In the second there are two distinct other
+times witnessing the two repetitions. Counting ordered pairs and
+overcounting possible witness times gives
+\[
+ \E[R_v(R_v-1)]\le
+ \frac{T^3d_v}{M^3}+\frac{T^4d_v^2}{M^4}
+ \le \frac{B+B^2}{L^2},\qquad B=2b_0,
+\]
+since $d_v\le L\sum_{i<D}b_i\le LB$.
+Pointwise $\max_v R_v\le1+\sum_v R_v(R_v-1)$.
+As $n/L^2=1/P$ and $P\ge16b_0^2\ge B+B^2$, the result follows.
+\end{proof}
+
+\subsection{Joint observation and extra witnesses}
+
+For distinct possible arcs $e=(v,y)$ with $y$ at level $i$, put
+$w_e=b_i/N_i$; give impossible arcs weight zero. Define
+$\mu_y=\sum_v w_{(v,y)}=H_i b_i/N_i=1/(16 b_i)$ for $i<D$,
+and $\mu_y=0$ at the top.
+
+\begin{lemma}\label{lem:joint}
+For every set $J$ of distinct arcs,
+$\Prob[J\subseteq F]\le\prod_{e\in J}w_e$.
+\end{lemma}
+\begin{proof}
+An impossible arc or two different arcs requiring the same slot make
+the event impossible. Otherwise the requisite selectors are independent,
+contributing one factor $1/m_i$ per arc. Each required slot must
+also have a distinct witnessing time. A union bound over injections
+into the $T$ times gives probability at most
+$T^{|J|}/M^{|J|}$ for the draws, independently of the selectors.
+The product follows from $T/(M m_i)=b_i/N_i$.
+\end{proof}
+
+Assign every arc of $F$ to its child if that child has at most three
+incoming arcs in $F$. These assignments add at most three to any load.
+Denote the remaining arc set by $F_*$. For vertices of unequal levels,
+define a symmetric matrix by
+\[
+ K_{vy}=K_{yv}=w_{(v,y)}\mu_y=\frac{1}{16N_i}
+ \quad\text{if }v\text{ is higher than }y\text{ and }y\text{ is at }i .
+ \tag{3}
+\]
+Set $K_{vy}=0$ for equal levels.
+
+\begin{lemma}\label{lem:cycle}
+For a fixed closed vertex sequence $v_0,\ldots,v_{k-1},v_k=v_0$,
+suppose its undirected edges are distinct and at most two of them
+have any given vertex as lower endpoint. The probability that all its
+edges occur in $F_*$ is at most $\prod_{j<k}K_{v_jv_{j+1}}$.
+\end{lemma}
+\begin{proof}
+Edges with equal-level endpoints cannot occur. Orient the prescribed
+edges from higher to lower. For each prescribed arc ending at $y$,
+select one additional observed arc with child $y$, outside the prescribed
+set and distinct from all other selections. Such choices exist: at
+least four incoming arcs at $y$ are observed, at most two prescribed
+arcs end there, and choices at different children cannot conflict.
+For every valid choice, Lemma~\ref{lem:joint} applies to the combined
+set. Sum the products over the choices. Enlarging this sum of
+nonnegative weights to all parent choices, including invalid ones,
+costs a factor $\mu_y$ per prescribed arc ending at $y$. This yields
+(3). No conditional independence of surviving arcs is assumed.
+\end{proof}
+
+\subsection{The circuit bound}
+
+Count ordered closed sequences as in Lemma~\ref{lem:cycle} of lengths
+$2$ through $n+1$ present in $F_*$, and call their number $Z$.
+Every ordinary simple undirected cycle contributes at least one such
+sequence. Counting rotations or reversals separately only enlarges
+the bound.
+
+\begin{lemma}\label{lem:trace}
+$\E Z\le1$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:cycle}, dropping the distinctness and incidence
+restrictions after weighting gives
+\[
+ \E Z\le\sum_{k=2}^{n+1}\tr(K^k).
+\]
+The squared Frobenius norm is
+\[
+ \Fro K^2=2\sum_{i<D}\frac{H_i N_i}{(16N_i)^2}
+     =\frac{2}{16^3}\sum_{i<D}\frac1{b_i^2}
+     \le \frac14 .
+\]
+Here $\sum_{i<D}b_i^{-2}=\sum_{j=1}^D4^{-j}\le1$.
+Cauchy--Schwarz gives both
+$\Fro{AB}\le\Fro A\Fro B$ (apply it to each entry, then sum squares)
+and $\tr(AB)\le\Fro A\Fro B$ (pair $A$ with $B^\mathsf{T}$).
+Thus $\tr(K^k)\le\Fro K^k\le2^{-k}$ for $k\ge2$.
+Summing proves the claim.
+\end{proof}
+
+While a simple cycle remains, remove an edge on it. This never creates
+a cycle and destroys at least one of the counted sequences, so there
+are at most $Z$ removals. In the remaining forest, direct edges away
+from a root in each component, contributing load at most one. Assign
+the removed edges arbitrarily. Combining the three parts of the
+assignment gives
+\[
+ \E[\text{offline maximum under this assignment}]
+ \le 2+3+1+\E Z\le7 .
+\]
+In particular the expectation of the optimum over this random choice
+of a base graph is at most seven.
+
+\section{Extracting a fixed graph}\label{sec:extract}
+
+For the policy in question, the two bounds imply
+\[
+ \E_G\!\left[\ALG_A(G,T)-\frac{D}{56}\OPT(G,T)\right]
+ \ \ge\ \frac D8-\frac{7D}{56}=0 .
+\]
+At least one fixed labelled graph therefore satisfies the inequality
+in Theorem~\ref{thm:main}. This compares expectations on that graph;
+there is no interchange of an expectation and a ratio.
+Since $2^D\le n\le2^{21D^2}$, the ratio is at least
+$\sqrt{\log_2 n}/(56\sqrt{21})$ at arbitrarily large sizes.
+This exceeds every fixed multiple of $\log\log n$ along the family.
+
+\paragraph{Scope of the formal proof.}
+The Lean development defines a base graph as an injective indexing of
+two-element subsets. A policy maps a sequence to endpoint assignments
+and must agree on the current decision for any two matching prefixes.
+The theorem quantifies over arbitrary finite mixtures of these policies.
+For fixed finite $V,T$, fixing all random coins produces a deterministic
+policy on a finite decision tree, so even a continuous random seed
+induces a distribution on finitely many policies. On unreachable but well-formed pair prefixes one may choose an
+arbitrary legal endpoint. On malformed prefixes the output is arbitrary;
+earlier choices are unchanged in both extensions. This standard interpretation requires no bound
+on the number of possible internal states.
+
+The declarations \texttt{Hidden.Family.finite\_gap} and
+\texttt{Hidden.Family.separation} instantiate the construction and the
+averaging argument. The latter states the negation of every fixed
+integer multiple of $1+\lfloor\log_2\lfloor\log_2 n\rfloor\rfloor$
+at arbitrarily large sizes. The exact arithmetic tests in the companion
+code check small examples and are not used to infer asymptotic bounds.
+
+\begin{thebibliography}{9}
+\bibitem{BPSS}
+N.~Bansal, M.~Prabhu, S.~Singla and S.~M. Sundaram.
+\emph{Online Graph Balancing and the Power of Two Choices}.
+FOCS 2026. \href{https://arxiv.org/abs/2604.04159v1}{arXiv:2604.04159v1},
+Definition~2.1 and Section~6, Direction~2.
+
+\bibitem{IKLPP}
+S.~Im, R.~Kumar, S.~Li, A.~Petety and M.~Purohit.
+\emph{Online Load and Graph Balancing for Random Order Inputs}.
+SPAA 2024, pp.~491--497.
+\href{https://arxiv.org/abs/2405.07949v2}{arXiv:2405.07949v2}, Section~4.2.
+\end{thebibliography}
+\end{document}

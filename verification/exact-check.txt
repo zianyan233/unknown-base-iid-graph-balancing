@@ -1,0 +1,8 @@
+exact parameter inequalities: D=1..64, final bit lengths n,T: (13249, 13181)
+prefix involutions: (2, 2, 1) worlds 4096 clean hits 4216
+offline: (2, 2, 1) multisets 560 represented worlds 4096 E[OPT] 347/256 E[heavy cycles] 0
+prefix involutions: (2, 2, 1) worlds 4096 clean hits 4160
+offline: (2, 2, 1) multisets 330 represented worlds 4096 E[OPT] 1145/1024 E[heavy cycles] 0
+prefix involutions: (2, 1, 1) worlds 3125 clean hits 3663
+offline: (2, 1, 1) multisets 126 represented worlds 3125 E[OPT] 1251/625 E[heavy cycles] 0
+offline: (2, 4) multisets 6435 represented worlds 16777216 E[OPT] 2110929/1048576 E[heavy cycles] 945/65536
